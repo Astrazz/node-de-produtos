@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Produtos</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+        }
+
+        Table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td{
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th{ background-color: #222;
+            color: white;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+
+        input {
+            margin-right: 10px;
+            padding: 5px;
+        }
+        button{
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Produtos Cadastrados</h1>
+    <form id="formProduto">
+        <input type="text" id="nome" placeholder="Nome do Produto" required />
+        <input type="number" id="preco" step="0.05" placeholder="Preço (R$)" required />
+        <button type="submit">Cadastrar</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Preço (R$)</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Interpolarização -->
+            <% produtos.forEach(produto=>{ %>
+                <tr>
+                    <td>
+                        <%= produto.id %>
+                    </td>
+                    <td>
+                        <%= produto.nome %>
+                    </td>
+                    <td>
+                        <%= produto.preco %>
+                    </td>
+                    <td>
+                        <button type="button">Deletar</button>
+                        <button type="button">Edita</button>
+    
+                    </td>
+                </tr>
+                <% }) %>
+
+        </tbody>
+    </table>
+    <script>
+        const form = document.getElementById('formProduto')
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value
+            const preco = document.getElementById('preco').value
+
+            // O fetch cria uma requisição http
+            // url = protocolo + end. servidor + porta + path
+            const res = await fetch('/produtos', {
+                method: 'POST',
+                headers: { 'Content-type': 'application/json' },
+                body: JSON.stringify({ nome, preco })
+            })
+
+            if (res.ok) {
+                alert('Produto cadastrado com sucesso')
+                window.location.reload()
+            } else {
+                alert('Erro ao cadastrar produto')
+            }
+        })
+        
+
+    </script>
+</body>
+
