@@ -11,7 +11,7 @@
             padding: 20px;
         }
 
-        Table {
+        table {
             border-collapse: collapse;
             width: 100%;
         }
@@ -66,9 +66,8 @@
                         <%= produto.preco %>
                     </td>
                     <td>
-                        <button type="button">Deletar</button>
-                        <button type="button">Edita</button>
-    
+                        <button type="button" onclick="deletarProduto(<%= produto.id %>)">Deletar</button>
+                        <button type="button" onclick="editarProduto(<%= produto.id %>)">Editar</button>
                     </td>
                 </tr>
                 <% }) %>
@@ -97,8 +96,33 @@
                 alert('Erro ao cadastrar produto')
             }
         })
+        async function editarProduto(id) {
         
-
+        const nome = document.getElementById('nome').value
+        const preco = document.getElementById('preco').value
+        const res = await fetch(`/produtos/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-type': 'application/json' },
+                body: JSON.stringify({ nome, preco })})
+                if (res.ok) {
+                    alert('Produto editado com sucesso')
+                    window.location.reload()
+                } else {
+                    alert('Erro ao editar produto')
+                }
+        }
+        async function deletarProduto(id) {
+            const res = await fetch(`/produtos/${id}`, {
+                method: 'DELETE'
+            })
+            if (res.ok) {
+                alert('Produto deletado com sucesso')
+                window.location.reload()
+            } else {
+                alert('Erro ao deletar produto')
+            }
+            
+        }
     </script>
 </body>
 
